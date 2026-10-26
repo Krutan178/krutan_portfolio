@@ -1,8 +1,9 @@
 /**
- * Generates PWA icons and the OG banner from the KL monogram mark.
+ * Generates PWA icons, the OG banner, and social banners from the KL
+ * monogram mark.
  *
- * Run once with `node src/scripts/generate-icons.mjs` after editing the mark,
- * and commit the outputs from `public/` as generated artifacts.
+ * Run once with `node src/scripts/generate-brand-assets.mjs` after editing
+ * the mark, and commit the outputs from `public/` as generated artifacts.
  *
  * Keep the `<path>` markup in sync with src/components/kl-mark.tsx.
  */
@@ -49,4 +50,31 @@ await sharp(Buffer.from(ogSvg()))
   .png({ quality: 100, compressionLevel: 9 })
   .toFile("public/og-image.png")
 
-console.log("Generated public/icon-192.png, icon-512.png, icon-maskable-512.png, og-image.png")
+// LinkedIn banner: 1584x396. The profile photo sits over the left/center,
+// so the identity block lives on the right side of the safe area.
+function linkedinBannerSvg() {
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="1584" height="396" viewBox="0 0 1584 396">
+  <rect width="1584" height="396" fill="${BACKGROUND}"/>
+  <rect x="0" y="0" width="1584" height="4" fill="${FOREGROUND}"/>
+  <rect x="0" y="392" width="1584" height="4" fill="${FOREGROUND}"/>
+  <g stroke="${MUTED}" stroke-width="1" stroke-dasharray="4 6" opacity="0.35">
+    <path d="M-1162 1146L3148 -514"/>
+    <path d="M-1550 983L2910 -673"/>
+    <path d="M-774 1309L3534 -351"/>
+  </g>
+  <g transform="translate(668 156) scale(0.33203125)">
+    <path d="${KLMARK_PATHS}" fill="${FOREGROUND}" opacity="0.9"/>
+  </g>
+  <text x="902" y="178" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="52" letter-spacing="4" fill="${FOREGROUND}">KRUTAN LAKESHRI</text>
+  <text x="902" y="222" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="23" letter-spacing="1" fill="${MUTED}">Full Stack Developer &amp; IoT Engineer</text>
+  <text x="902" y="260" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="19" letter-spacing="2" fill="${MUTED}">krutan.site</text>
+</svg>`
+}
+
+await sharp(Buffer.from(linkedinBannerSvg()))
+  .png({ quality: 100, compressionLevel: 9 })
+  .toFile("public/linkedin-banner.png")
+
+console.log(
+  "Generated public/icon-192.png, icon-512.png, icon-maskable-512.png, og-image.png, linkedin-banner.png"
+)
