@@ -12,7 +12,7 @@ export const EXPERIENCES: Experience[] = [
     id: "a1fence",
     companyName: "A-1 Fence Products Company Pvt Ltd.",
     companyWebsite: "https://www.a1fenceproducts.com/",
-    location: "Virar, Palghar, India",
+    location: "Mumbai, Maharashtra, India",
     locationType: "On-site",
     positions: [
       {
